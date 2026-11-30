@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const h=document.querySelector('.site-header');if(!h)return;
 const nav=h.querySelector('.site-nav');
-const I={bag:'<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 8H6"/>',menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',chev:'<path d="M9 6l6 6-6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+const I={star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',bag:'<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 8H6"/>',menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',chev:'<path d="M9 6l6 6-6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const svg=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mk=(tag,cls,html)=>{const n=document.createElement(tag);n.className=cls;if(html)n.innerHTML=html;return n};
@@ -26,8 +26,10 @@ dr.innerHTML='<div class="gh-dtop"><strong>Menú</strong></div>'
 +'<a class="gh-item" href="./"><span>'+svg(I.home)+'Inicio</span></a>'
 +'<button class="gh-item gh-acc" type="button" aria-expanded="false"><span>'+svg(I.grid)+'Productos</span>'+svg(I.down)+'</button>'
 +'<div class="gh-sub" hidden>'+links.map(a=>a.getAttribute('aria-disabled')==='true'?'<a role="link" aria-disabled="true" style="opacity:.58;cursor:not-allowed;pointer-events:none">'+esc(a.textContent.trim())+'</a>':'<a href="'+esc(a.getAttribute('href'))+'">'+esc(a.textContent.trim())+'</a>').join('')+'</div>'
++'<a class="gh-item" href="./?coleccion=inspiraciones#inspiraciones"><span>'+svg(I.star||I.grid)+'Inspiraciones</span></a>'
 +'<button class="gh-item gh-dhist" type="button"><span>'+svg(I.bag)+'Mis compras</span>'+svg(I.chev)+'</button>'
 +'<div class="gh-cartbox"><small>Tu carrito</small><strong class="gh-cnt">0 productos</strong><button type="button" class="gh-go">Ver carrito '+svg(I.arrow)+'</button></div>';
+dr.querySelector('a[href*="inspiraciones"]').addEventListener('click',close);
 const bX=ib('gh-x','Cerrar menú',I.x);dr.querySelector('.gh-dtop').append(bX);
 document.body.append(ov,dr);
 
