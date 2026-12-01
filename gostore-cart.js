@@ -20,7 +20,7 @@ function placeholder(card,cents){
  const b=button('Agregar al carrito','go-add');b.disabled=true;const buy=button('Comprar','go-buy');buy.disabled=true;const actions=el('div','go-buy-actions');actions.append(b,buy);p.append(actions);target.append(p);
 }
 document.querySelectorAll('#coleccion-stickers .sticker-collection-card:not([data-preview-only])').forEach(c=>register(c,'Stickers',299));
-document.querySelectorAll('#cuadernos article.card').forEach(c=>register(c,'Hojas ilustradas',199));
+document.querySelectorAll('#cuadernos article.card:not([data-preview-only])').forEach(c=>register(c,'Hojas ilustradas',199));
 document.querySelectorAll('#colorear .book-card').forEach(c=>register(c,'Libros para colorear',499,{count:parseInt(c.querySelector('.go-pack-badge')?.textContent)||10}));
 document.querySelectorAll('#galeria .remera-extra, #galeria .taza-extra').forEach(c=>register(c,c.classList.contains('taza-extra')?'Tazas':'Remeras',c.classList.contains('taza-extra')?249:399));
 placeholder(document.querySelector('#producto-tazas'),249);
