@@ -20,7 +20,7 @@ footer{text-align:center;color:#767676;font-size:13px;padding:30px}
 <section class="caja" id="tablerosC" hidden><h2>Tus tableros públicos</h2><div class="grid" id="tableros"></div></section>
 <section class="caja" id="pinesC" hidden><h2>Pines <span id="deTablero"></span></h2><div class="grid" id="pines"></div></section>
 <section class="caja" id="crearC" hidden><h2>Nuevo pin desde un diseño propio</h2>
- <div class="prueba">🧪 PRUEBA (cuenta Trial): el pin creado es visible solo para quien lo crea.</div>
+ <div class="prueba">🧪 PRUEBA (cuenta Trial): Pinterest crea el pin en su entorno Sandbox, visible solo para quien lo crea.</div>
  <label>Imagen del diseño (URL pública)</label><input id="img" placeholder="https://…/diseno.png">
  <label>Título</label><input id="tit" maxlength="100">
  <label>Descripción</label><textarea id="desc" rows="3" maxlength="500"></textarea>
@@ -50,8 +50,8 @@ async function cargar(){if(!sesion)return;$('estado').textContent='Conectando…
 async function verPines(id,nom){$('pinesC').hidden=false;$('deTablero').textContent='· '+nom;const p=await api('pines',{tablero:id});$('pines').innerHTML=p.pines.map(x=>`<div class="t"><img src="${esc(x.imagen||'')}" alt=""><p>${esc(x.titulo||'(sin título)')}</p></div>`).join('')||'<p>Sin pines.</p>';}
 ['img','tit','desc','link'].forEach(k=>$(k).oninput=()=>{$('pimg').src=$('img').value;$('ptit').textContent=$('tit').value;$('pdesc').textContent=$('desc').value;$('plink').textContent=$('link').value;});
 $('conf').onchange=()=>$('crear').disabled=!$('conf').checked;
-$('crear').onclick=async()=>{$('crear').disabled=true;$('res').textContent='Creando…';const d=await api('crear-pin-prueba',{confirmado:true,pin:{imagen:$('img').value,titulo:$('tit').value,descripcion:$('desc').value,enlace:$('link').value,tablero:$('tab').value}});
-  $('res').innerHTML=d.ok?`<span class="ok">✅ Pin de prueba creado · ID ${esc(d.pin.id)}</span> · <a href="${esc(d.pin.enlace)}" target="_blank">ver</a>`:`<span class="mal">❌ ${esc(d.error||d.estado)}</span>`;};
+$('crear').onclick=async()=>{$('crear').disabled=true;$('res').textContent='Creando…';const d=await api('crear-pin-prueba',{confirmado:true,pin:{imagen:$('img').value,titulo:$('tit').value,descripcion:$('desc').value,enlace:$('link').value,tablero:$('tab').value,tableroNombre:$('tab').selectedOptions[0]?.textContent||''}});
+  $('res').innerHTML=d.ok?`<span class="ok">✅ Pin de prueba creado con la API · ID ${esc(d.pin.id)} · tablero «${esc(d.pin.tablero)}» (Sandbox de Pinterest, visible solo para el creador)</span>`:`<span class="mal">❌ ${esc(d.error||d.estado)}</span>`;};
 $('desconectar').onclick=()=>{sessionStorage.clear();sesion='';location.reload();};
 cargar();
 </script></body></html>
