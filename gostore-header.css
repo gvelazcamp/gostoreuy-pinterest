@@ -62,3 +62,6 @@ body.gh-lock{overflow:hidden}
 #galeria .shop-card .shop-cta{order:99;margin-top:12px;width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(110deg,#ffda83,#ffae4c);color:#14192b;font-weight:800;font-size:15px;text-decoration:none;box-sizing:border-box}
 #galeria .shop-card .shop-cta:hover{filter:brightness(1.05)}
 #galeria .shop-card .shop-cta:focus-visible{outline:2px solid #ffda91;outline-offset:2px}
+
+/* Contacto Pinterest en escritorio y menú móvil */
+.site-nav .gh-contact{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.gh-contact .gh-pinterest-icon{width:19px!important;height:19px!important;flex-shrink:0;stroke:none!important}.gh-drawer .gh-contact .gh-pinterest-icon{width:21px!important;height:21px!important}.gh-contact:hover{color:#ffc05c}

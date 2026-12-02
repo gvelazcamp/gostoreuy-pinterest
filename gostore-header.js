@@ -27,9 +27,11 @@ dr.innerHTML='<div class="gh-dtop"><strong>Menú</strong></div>'
 +'<button class="gh-item gh-acc" type="button" aria-expanded="false"><span>'+svg(I.grid)+'Productos</span>'+svg(I.down)+'</button>'
 +'<div class="gh-sub" hidden>'+links.map(a=>a.getAttribute('aria-disabled')==='true'?'<a role="link" aria-disabled="true" style="opacity:.58;cursor:not-allowed;pointer-events:none">'+esc(a.textContent.trim())+'</a>':'<a href="'+esc(a.getAttribute('href'))+'">'+esc(a.textContent.trim())+'</a>').join('')+'</div>'
 +'<a class="gh-item" href="./?coleccion=inspiraciones#inspiraciones"><span>'+svg(I.star||I.grid)+'Inspiraciones</span></a>'
++"<a class=\"gh-item gh-contact\" href=\"https://www.pinterest.com/gvelazcamp/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Contactanos por mensaje en Pinterest\"><span><svg class=\"gh-pinterest-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#E60023\"/><path fill=\"#fff\" d=\"M9.04 21.53c.52-1.58.86-2.73 1.12-3.84l.84-3.34c.44.82 1.58 1.5 2.79 1.5 3.68 0 6.19-3.35 6.19-7.1C19.98 5.12 16.84 2.5 12.82 2.5c-5 0-7.65 3.57-7.65 7.04 0 1.6.85 3.58 2.22 4.21.21.1.32.05.37-.15l.36-1.44c.04-.18.02-.25-.12-.42-.45-.54-.81-1.54-.81-2.47 0-2.38 1.82-4.69 4.92-4.69 2.68 0 4.56 1.82 4.56 4.42 0 2.94-1.49 4.97-3.42 4.97-1.07 0-1.87-.88-1.61-1.97.31-1.3.9-2.7.9-3.63 0-.84-.45-1.54-1.38-1.54-1.1 0-1.98 1.14-1.98 2.67 0 .98.33 1.64.33 1.64l-1.34 5.65c-.35 1.48-.21 3.27-.08 4.4z\"/></svg>Contacto</span></a>"
 +'<button class="gh-item gh-dhist" type="button"><span>'+svg(I.bag)+'Mis compras</span>'+svg(I.chev)+'</button>'
 +'<div class="gh-cartbox"><small>Tu carrito</small><strong class="gh-cnt">0 productos</strong><button type="button" class="gh-go">Ver carrito '+svg(I.arrow)+'</button></div>';
 dr.querySelector('a[href*="inspiraciones"]').addEventListener('click',close);
+dr.querySelector('.gh-contact').addEventListener('click',close);
 const bX=ib('gh-x','Cerrar menú',I.x);dr.querySelector('.gh-dtop').append(bX);
 document.body.append(ov,dr);
 
