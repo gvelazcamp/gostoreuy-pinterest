@@ -11,8 +11,8 @@ function register(card,category,cents,opts={}){
  if(products.has(id))return;
  const p={id,title,category,cents,img,count:opts.count||1};products.set(id,p);
  const status=target.querySelector('.shop-status');if(status)status.hidden=true;
- const panel=opts.footballPack?(target.querySelector('.go-buy-panel')||el('div','go-buy-panel')):el('div','go-buy-panel'),contact=opts.footballPack?panel.querySelector('a'):null,price=el('strong','go-price',money(cents)),caption=el('small','go-digital',opts.footballPack?'15 diseños · PDF + PNG + PSD editable · Descarga digital':'Archivo digital · No incluye producto físico');if(opts.footballPack)panel.replaceChildren();
- const actions=el('div','go-buy-actions'),add=button('Agregar al carrito','go-add',()=>addProduct(id,false)),buy=button(opts.footballPack?'Comprar pack · US$ 8':'Comprar','go-buy',()=>addProduct(id,true));
+ const panel=opts.footballPack?(target.querySelector('.go-buy-panel')||el('div','go-buy-panel')):el('div','go-buy-panel'),contact=opts.footballPack?panel.querySelector('a'):null,price=el('strong','go-price',money(cents)),caption=el('small','go-digital',opts.footballPack?'15 diseños digitales para tazas · PDF + PNG + PSD editable · No incluye tazas físicas':'Archivo digital · No incluye producto físico');if(opts.footballPack)panel.replaceChildren();
+ const actions=el('div','go-buy-actions'),add=button('Agregar al carrito','go-add',()=>addProduct(id,false)),buy=button(opts.footballPack?'Comprar pack de diseños · US$ 8':'Comprar','go-buy',()=>addProduct(id,true));
  actions.append(add,buy);panel.append(price,caption,actions);if(contact)panel.append(contact);target.append(panel);views.set(id,add);
 }
 function placeholder(card,cents){
